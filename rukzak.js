@@ -27,7 +27,7 @@ function napolnimRukzak(rukzak = [], obiem, predmets) {
 }
 
 let rukzak_obiem = 20;
-let predmets = [3, 8, 2, 8];
+let predmets = [3, 8, 2, 5];
 
 napolnimRukzak(undefined, rukzak_obiem, predmets);
 napolnimRukzak([2, 3], rukzak_obiem, predmets);
