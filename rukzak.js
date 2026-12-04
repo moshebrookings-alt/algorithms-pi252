@@ -1,26 +1,33 @@
-function napolnimRukzak(rukzak = [], obiem, predmets){
+function napolnimRukzak(rukzak = [], obiem, predmets) {
+    if (rukzak.length != 0) {
+        let summ = 0;
+
+        for (let i = 0; i < rukzak.length; i++) {
+            summ += rukzak[i];
+        }
+
+        obiem -= summ;
+    }
+
     predmets.sort((a, b) => b - a);
 
-    for (const predmet of rukzak){
-        obiem -= predmet;
-    }
-
-    for (const predmet of predmets){
-        if (obiem >= predmet){
-            rukzak.push(predmet);
-            obiem -= predmet;
+    for (let i = 0; i < predmets.length; i++) {
+        if (predmets[i] <= obiem) {
+            rukzak.push(predmets[i]);
+            obiem -= predmets[i];
         }
 
-        if (obiem === 0){
-            return rukzak;
+        if (obiem == 0) {
+            break;
         }
     }
 
-    return "Осталось свободного места: " + obiem;
+    console.log("Предметы в рюкзаке:", rukzak);
+    console.log("Свободный объём:", obiem);
 }
 
 let rukzak_obiem = 20;
 let predmets = [3, 8, 2, 8];
 
-console.log(napolnimRukzak(undefined, rukzak_obiem, predmets));
-console.log(napolnimRukzak([2, 3], rukzak_obiem, predmets));
+napolnimRukzak(undefined, rukzak_obiem, predmets);
+napolnimRukzak([2, 3], rukzak_obiem, predmets);
